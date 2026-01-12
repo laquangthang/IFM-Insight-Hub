@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Analysis Workbench - IFM Insight Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0f1729",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#14171e",
+                        "electric-teal": "#14b8a6", // Custom teal for the karaoke effect
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for the transcript area */
+        .transcript-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .transcript-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .transcript-scroll::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-primary font-display antialiased overflow-hidden h-screen flex flex-col">
+<!-- Top Navigation -->
+<header class="flex-none flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#eaecf1] px-6 py-3 bg-white z-20">
+<div class="flex items-center gap-4 text-[#111318]">
+<div class="size-8 flex items-center justify-center bg-primary text-white rounded-lg">
+<span class="material-symbols-outlined" style="font-size: 20px;">graphic_eq</span>
+</div>
+<h2 class="text-[#111318] text-lg font-bold leading-tight tracking-[-0.015em]">IFM Insight Hub</h2>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<nav class="hidden md:flex gap-6 text-sm font-medium text-gray-600">
+<a class="text-primary hover:text-primary transition-colors" href="#">Workbench</a>
+<a class="hover:text-primary transition-colors" href="#">Projects</a>
+<a class="hover:text-primary transition-colors" href="#">Team</a>
+</nav>
+<div class="h-6 w-px bg-gray-200"></div>
+<div class="flex gap-2">
+<button class="flex size-9 cursor-pointer items-center justify-center rounded-lg hover:bg-gray-100 text-gray-600 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 20px;">settings</span>
+</button>
+<button class="flex size-9 cursor-pointer items-center justify-center rounded-lg hover:bg-gray-100 text-gray-600 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 20px;">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-9 ml-2 border border-gray-200" data-alt="User profile avatar showing a smiling person" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAB7gj16HdZFdbfa-IPNKBwt0SwHzYQH_TE14uhxnGULsZdx82WT4qOdGw1rcmjp4zalXgtF2aOTMW2zSJspeecc9iA_2R7Hs4D2dK5t7VDh0xATku1tIInG4cncHkWlniFARaarX2AOLAnf6if0TPYi6-LvDI9mFEhvNIoK8Bc1aNv7jOpfLRO-JRokxE4DuOF9-hWLIrM7Ca_tZoh3bFEll2Kh9QBwJacH1_M4U4-R7B8-oGBp4KC-Wu2E1XO8isNdC6m18RsRCa-");'></div>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 flex overflow-hidden">
+<!-- Left Panel: Audio & Controls (Sticky Sidebar) -->
+<aside class="w-[400px] flex-none flex flex-col border-r border-gray-200 bg-white z-10 overflow-y-auto">
+<!-- Metadata Header -->
+<div class="p-6 pb-2">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-blue-50 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Healthcare Study</span>
+<span class="bg-gray-100 text-gray-500 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">In Progress</span>
+</div>
+<h1 class="text-xl font-bold leading-tight tracking-tight text-primary">Participant #4205 Interview</h1>
+<p class="text-gray-500 text-xs font-medium mt-1">Oct 24, 2023 • 45:00 Duration • ID: 893-221</p>
+</div>
+</div>
+<!-- Audio Visualization Section -->
+<div class="px-6 py-4">
+<div class="bg-primary/5 rounded-xl p-4 border border-gray-100 shadow-sm relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent pointer-events-none z-10"></div>
+<!-- Fake Visualizer Bars -->
+<div class="h-24 flex items-center justify-between gap-[2px] opacity-80 mb-4">
+<!-- Generating random bars for visual effect -->
+<div class="w-1 bg-gray-300 rounded-full h-[40%]"></div>
+<div class="w-1 bg-gray-300 rounded-full h-[60%]"></div>
+<div class="w-1 bg-gray-300 rounded-full h-[30%]"></div>
+<div class="w-1 bg-gray-300 rounded-full h-[70%]"></div>
+<div class="w-1 bg-primary rounded-full h-[50%]"></div>
+<div class="w-1 bg-primary rounded-full h-[80%]"></div> <!-- Active area roughly -->
+<div class="w-1 bg-primary rounded-full h-[90%]"></div>
+<div class="w-1 bg-primary rounded-full h-[60%]"></div>
+<div class="w-1 bg-gray-300 rounded-full h-[40%]"></div>
+<div class="w-1 bg-gray-300 rounded-full h-[30%]"></div>
+<div class="w-1 bg-gray-300 rounded-full h-[50%]"></div>
+<div class="w-1 bg-gray-300 rounded-full h-[20%]"></div>
+<div class="w-1 bg-gray-300 rounded-full h-[60%]"></div>
+<div class="w-1 bg-gray-300 rounded-full h-[80%]"></div>
+<div class="w-1 bg-gray-300 rounded-full h-[40%]"></div>
+<div class="w-1 bg-gray-300 rounded-full h-[30%]"></div>
+<div class="w-1 bg-gray-300 rounded-full h-[60%]"></div>
+<div class="w-1 bg-gray-300 rounded-full h-[50%]"></div>
+<div class="w-1 bg-gray-300 rounded-full h-[20%]"></div>
+<div class="w-1 bg-gray-300 rounded-full h-[40%]"></div>
+<div class="w-1 bg-gray-300 rounded-full h-[70%]"></div>
+<div class="w-1 bg-gray-300 rounded-full h-[30%]"></div>
+<div class="w-1 bg-gray-300 rounded-full h-[50%]"></div>
+<div class="w-1 bg-gray-300 rounded-full h-[40%]"></div>
+<div class="w-1 bg-gray-300 rounded-full h-[60%]"></div>
+<div class="w-1 bg-gray-300 rounded-full h-[20%]"></div>
+<div class="w-1 bg-gray-300 rounded-full h-[40%]"></div>
+<div class="w-1 bg-gray-300 rounded-full h-[50%]"></div>
+<div class="w-1 bg-gray-300 rounded-full h-[30%]"></div>
+<div class="w-1 bg-gray-300 rounded-full h-[60%]"></div>
+<div class="w-1 bg-gray-300 rounded-full h-[20%]"></div>
+<div class="w-1 bg-gray-300 rounded-full h-[40%]"></div>
+<div class="w-1 bg-gray-300 rounded-full h-[30%]"></div>
+</div>
+<!-- Time Scrubber -->
+<div class="flex items-center justify-between text-xs font-medium text-gray-500 mb-2">
+<span>12:34</span>
+<span>45:00</span>
+</div>
+<div class="relative h-1 bg-gray-200 rounded-full overflow-hidden cursor-pointer">
+<div class="absolute left-0 top-0 bottom-0 w-[28%] bg-primary rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Playback Controls -->
+<div class="px-6 pb-6 border-b border-gray-100">
+<div class="flex flex-col gap-4">
+<!-- Main Buttons -->
+<div class="flex items-center justify-center gap-4">
+<button aria-label="Skip Back 5s" class="text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-2xl">replay_5</span>
+</button>
+<button aria-label="Play/Pause" class="flex items-center justify-center rounded-full size-12 bg-primary text-white shadow-lg hover:bg-primary/90 transition hover:scale-105 active:scale-95">
+<span class="material-symbols-outlined text-3xl">play_arrow</span>
+</button>
+<button aria-label="Skip Forward 5s" class="text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-2xl">forward_5</span>
+</button>
+</div>
+<!-- Secondary Controls -->
+<div class="flex items-center justify-between px-2 gap-4">
+<div class="flex items-center gap-2 group">
+<span class="material-symbols-outlined text-gray-400 text-sm">volume_up</span>
+<div class="w-20 h-1 bg-gray-200 rounded-full cursor-pointer overflow-hidden">
+<div class="w-[70%] h-full bg-gray-400 group-hover:bg-primary transition-colors"></div>
+</div>
+</div>
+<button class="flex items-center gap-1 text-xs font-bold text-gray-500 bg-gray-100 px-2 py-1 rounded hover:bg-gray-200 transition-colors">
+                            1.0x
+                        </button>
+</div>
+</div>
+</div>
+<!-- Stats / Metadata Cards -->
+<div class="p-6 flex flex-col gap-4">
+<!-- Sentiment Card -->
+<div class="flex flex-col gap-3 rounded-xl p-5 border border-gray-200 shadow-sm bg-white">
+<div class="flex items-center justify-between">
+<p class="text-gray-500 text-sm font-medium">AI Sentiment Score</p>
+<span class="material-symbols-outlined text-green-500 text-lg">trending_up</span>
+</div>
+<div class="flex items-end gap-2">
+<p class="text-primary text-3xl font-bold leading-none">85%</p>
+<p class="text-green-600 text-sm font-bold mb-1">Positive</p>
+</div>
+<div class="w-full bg-gray-100 rounded-full h-1.5 mt-1 overflow-hidden">
+<div class="bg-green-500 h-1.5 rounded-full" style="width: 85%"></div>
+</div>
+</div>
+<!-- Speakers Card -->
+<div class="flex flex-col gap-3 rounded-xl p-5 border border-gray-200 shadow-sm bg-white">
+<p class="text-gray-500 text-sm font-medium mb-1">Participants</p>
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-10 shrink-0 border border-gray-200" data-alt="Avatar of the Moderator" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA9RjlB4_2UQeBMyiebozWnKM8fkwQHpJYegdq_iaQ-nA2fGFCi3p3eADl8kbq4EkV9siYkfSage1FKIT3TnRXgbc20dI6WInYO8IjQqZVfJ9m4wJBHoOuR80pTj126M4nUXjub09yOIrOXzTPsT8t5usJn9ikzFbWbNL3kgkp28xNVYQ9K7G23Y4ah5wljMAWesKQQCOWpKh7bjo6_2Z9OFbdg-CVOqbO-1A1zJ1PtXnqzsQeWEjVhm-_coFLmCVj7-Z8vNi4621UE");'></div>
+<div class="flex-1 min-w-0">
+<p class="text-primary text-sm font-bold truncate">Sarah Jenkins (Mod)</p>
+<p class="text-gray-400 text-xs truncate">Research Lead</p>
+</div>
+</div>
+<div class="h-px bg-gray-100 w-full"></div>
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shrink-0 border border-gray-200" data-alt="Avatar of the Respondent" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAnIwk5ELwBqJKSjjOF8lD0uqZK502y2sYxT0yFCB13qmwWLErcb2btebcpDtoic7rXPWTSvRC_RiIXmafKnSintMTjKpxhdppBFSBfed40PYQiapkhYDbb8DPYQnHxrl3wqsv66KZ-nDNlJwDGZ6EnJ-RUW40CZAdIqiuAwcrBmTNGNUcs7lmScH5iH6l0WkJZpS7by57ljict9GGKEXBA-KahhREYp-6EVpo1WoHJ2D6LKBPHRcOWKnzUswWxIk1BSy_2M897G4ja");'></div>
+<div class="flex-1 min-w-0">
+<p class="text-primary text-sm font-bold truncate">Participant #4205</p>
+<p class="text-gray-400 text-xs truncate">Cardiologist, 15y exp</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Right Panel: Smart Transcript -->
+<section class="flex-1 flex flex-col bg-[#f8fafc] h-full relative">
+<!-- Transcript Toolbar -->
+<div class="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-4 px-8 py-4 bg-white/90 backdrop-blur-md border-b border-gray-200">
+<div class="relative flex-1 min-w-[240px] max-w-md">
+<div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400">
+<span class="material-symbols-outlined" style="font-size: 20px;">search</span>
+</div>
+<input class="block w-full p-2 pl-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-primary focus:border-primary" placeholder="Search transcript..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<div class="inline-flex rounded-lg shadow-sm bg-gray-100 p-1" role="group">
+<button class="px-3 py-1.5 text-xs font-medium text-gray-900 bg-white rounded-md shadow-sm" type="button">
+                            All
+                        </button>
+<button class="px-3 py-1.5 text-xs font-medium text-gray-500 hover:text-gray-900 rounded-md" type="button">
+                            Mod Only
+                        </button>
+<button class="px-3 py-1.5 text-xs font-medium text-gray-500 hover:text-gray-900 rounded-md" type="button">
+                            Resp Only
+                        </button>
+</div>
+<button class="flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+<span class="material-symbols-outlined" style="font-size: 18px;">download</span>
+                        Export
+                    </button>
+</div>
+</div>
+<!-- Transcript List -->
+<div class="flex-1 overflow-y-auto p-8 transcript-scroll">
+<div class="flex flex-col gap-6 max-w-4xl mx-auto pb-20">
+<!-- Message 1: Moderator -->
+<div class="flex gap-4 group">
+<div class="flex-shrink-0 mt-1">
+<div class="size-10 rounded-lg bg-gray-200 bg-cover bg-center border border-gray-300" data-alt="Moderator avatar small" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA5AyN42eAMrE6x_t9wmYvpF4nwWGQrI9mziXAqXoefB5JksX9H3LB3J9E75GwXNLvE73z2GP0T2ihRRNmqvLU01lso4WQfFqXIPg9Lc7RgGxHNreLCYL28KcopsSpLAZaF5zNUk4HdsI7BToYab_d8byIhNR0Mas_0jPOwNTVSDALU1OtsQorFtyLCOCbIywElQEF21I75iQHvs5uj7MZlc_SQ_lioN7UWsbCTmRkvj80WU3BAP_5To301PfAEFnnY7QFXxSk_jGBn");'></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<span class="text-sm font-bold text-gray-900">Sarah Jenkins</span>
+<span class="text-xs text-gray-400 font-mono">12:30</span>
+</div>
+<div class="relative bg-white border border-gray-200 rounded-r-2xl rounded-bl-2xl p-4 shadow-sm text-gray-700 leading-relaxed text-[15px] group-hover:shadow-md transition-shadow">
+<p>Could you describe your experience with the new protocol implementation last month?</p>
+<button aria-label="Edit text" class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 text-gray-400 hover:text-primary transition-all p-1 rounded-md hover:bg-gray-50">
+<span class="material-symbols-outlined" style="font-size: 16px;">edit</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Message 2: Respondent (Active/Karaoke) -->
+<!-- Indented slightly to the right for "workbench" feel -->
+<div class="flex gap-4 ml-8 md:ml-16 group">
+<div class="flex-1 min-w-0 flex flex-col items-end">
+<div class="flex items-center gap-2 mb-1 w-full justify-end">
+<span class="text-xs text-gray-400 font-mono">12:34</span>
+<span class="text-sm font-bold text-primary">Participant #4205</span>
+</div>
+<!-- Karaoke Highlight Styles -->
+<div class="relative w-full bg-indigo-50/50 border-l-[4px] border-electric-teal rounded-r-xl rounded-tl-xl p-5 shadow-md text-primary font-medium leading-relaxed text-[16px] transition-all">
+<p class="relative z-10">It was initially confusing, but the automated alerts really helped. I think the nursing staff appreciated the reduction in manual data entry the most.</p>
+<!-- Active Indicator Pulse -->
+<div class="absolute -left-[5px] top-0 bottom-0 w-[4px] bg-electric-teal shadow-[0_0_10px_rgba(20,184,166,0.5)] animate-pulse rounded-l-sm"></div>
+<div class="flex gap-2 justify-end mt-3 border-t border-indigo-100/50 pt-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-xs font-semibold text-primary hover:text-electric-teal flex items-center gap-1">
+<span class="material-symbols-outlined" style="font-size: 14px;">bookmark</span> Tag Insight
+                                    </button>
+<button class="text-xs font-semibold text-primary hover:text-electric-teal flex items-center gap-1">
+<span class="material-symbols-outlined" style="font-size: 14px;">edit</span> Edit
+                                    </button>
+</div>
+</div>
+</div>
+<div class="flex-shrink-0 mt-1">
+<div class="size-10 rounded-full bg-indigo-100 bg-cover bg-center border-2 border-indigo-50" data-alt="Respondent avatar small" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBjmZcUcw8dCpfpsSwhRhfrx7LqtQ4lz6c6HK32OeuuejphAYeAvTiAUL2PqdjbOtO190LfAtKvLyMAFqn1oicIL9Ck0YyTDvmua0CczsW93TgqXcK-wum0h3mTwSjLKnMN8sJPlWWwTXB_n9T7AWo8qoOZuhGdT-LSJ88s0MWffRFwW87PGuND9eFQfP_tvFe5CzFtz2Wjp3Iy_yOpowzsJQLGRbelvYTGjhPtYPSi5r6ISKsLzRumws_wNyEdwXxVnnRxK9mw7R2_");'></div>
+</div>
+</div>
+<!-- Message 3: Respondent -->
+<div class="flex gap-4 ml-8 md:ml-16 group opacity-70 hover:opacity-100 transition-opacity">
+<div class="flex-1 min-w-0 flex flex-col items-end">
+<div class="flex items-center gap-2 mb-1 w-full justify-end">
+<span class="text-xs text-gray-400 font-mono">12:45</span>
+<span class="text-sm font-bold text-primary">Participant #4205</span>
+</div>
+<div class="relative w-full bg-indigo-50/30 border border-indigo-100/50 rounded-r-xl rounded-tl-xl p-4 shadow-sm text-primary/90 leading-relaxed text-[15px] group-hover:shadow-md transition-shadow">
+<p>I probably saved about 3 hours a week just from that one change.</p>
+<button aria-label="Edit text" class="absolute top-2 left-2 opacity-0 group-hover:opacity-100 text-gray-400 hover:text-primary transition-all p-1 rounded-md hover:bg-white">
+<span class="material-symbols-outlined" style="font-size: 16px;">edit</span>
+</button>
+</div>
+</div>
+<div class="flex-shrink-0 mt-1">
+<div class="size-10 rounded-full bg-indigo-50 bg-cover bg-center border border-gray-200 grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all" data-alt="Respondent avatar small" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBQdLQMtCErApy5Ihz5GPiJbhrTxx5YcVoQjXKTtZ-YAh0QdAdETfce8TzfplXv_gTBFyCECdvsMQP05NRINc7rlyMtmVv9XdPfnlTxM6BLQOBPU8G0QRC77ieG3z3NCn_WhxIH9KDXWO9d5tz_1WaPpNdcNiw_TobAOCzaStEy6ebYgfw1fNBr8IQAnNrC9ELeq3U01GsSbT4kLIMXRskWf-KLBWGj5u7ulnfhOTjd2EQfJayQMXrXeYHmPaJHm2BNhlqZ-cNFCcWk");'></div>
+</div>
+</div>
+<!-- Message 4: Moderator -->
+<div class="flex gap-4 group">
+<div class="flex-shrink-0 mt-1">
+<div class="size-10 rounded-lg bg-gray-200 bg-cover bg-center border border-gray-300" data-alt="Moderator avatar small" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBMFMXk7Pe3SSqt3gLsiqiEf_7eSz5PzshEiSc48Yl_SGXBeeo2JPdrUKEVAXCTb4q-529338CbIYTv6IFD7mO0rVdlUG9V9NzKBVN9KiGsw9nGrPEjAT3awehGknDjXS-mll_2OK0AaftmN0w35ay5PcN-ZblXqWmoA9YY4cByB5DWqYnKP1hySvrRULWAXhRx1vj40ImW01wkoxgS3kAihmQyjKvMUNw2qskeyRDPoswtm7_M_o22hJbI8DI5sYe-yL-G42zb_GrF");'></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<span class="text-sm font-bold text-gray-900">Sarah Jenkins</span>
+<span class="text-xs text-gray-400 font-mono">12:48</span>
+</div>
+<div class="relative bg-white border border-gray-200 rounded-r-2xl rounded-bl-2xl p-4 shadow-sm text-gray-700 leading-relaxed text-[15px] group-hover:shadow-md transition-shadow">
+<p>That's significant. Did you notice any impact on patient waiting times as a result?</p>
+<button aria-label="Edit text" class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 text-gray-400 hover:text-primary transition-all p-1 rounded-md hover:bg-gray-50">
+<span class="material-symbols-outlined" style="font-size: 16px;">edit</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Message 5: Respondent -->
+<div class="flex gap-4 ml-8 md:ml-16 group">
+<div class="flex-1 min-w-0 flex flex-col items-end">
+<div class="flex items-center gap-2 mb-1 w-full justify-end">
+<span class="text-xs text-gray-400 font-mono">12:52</span>
+<span class="text-sm font-bold text-primary">Participant #4205</span>
+</div>
+<div class="relative w-full bg-indigo-50/30 border border-indigo-100/50 rounded-r-xl rounded-tl-xl p-4 shadow-sm text-primary/90 leading-relaxed text-[15px] group-hover:shadow-md transition-shadow">
+<p>Hard to say definitively without pulling the logs, but anecdotal feedback suggests...</p>
+<div class="mt-2 h-4 w-3/4 bg-gray-200 rounded animate-pulse"></div>
+</div>
+</div>
+<div class="flex-shrink-0 mt-1">
+<div class="size-10 rounded-full bg-indigo-50 bg-cover bg-center border border-gray-200" data-alt="Respondent avatar small" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBIff6e7kD4Gew5KWV55oAcA1F4otHftGC8VEy7w9Pd0iORk7bv33IY-5YZPZsl0yvIPqx1kOH1oax6tGkP5h1NSJgdfNdQeIn0eGLa8L76nW-gB9KncD5iZC-xBFxZA791stXsI2m226fyWIZSsPKxK1_rMr26i4IF8JJwvxaj8BYVzkrejx9VS9S4f7oAZfIUO5ru7e3PKSYKNTHJETCDGJ2eIAF8TCxSG6N5lCYoMQQm01lthfN3JRMB6Z4CMbDWGaX1294abrJg");'></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Overlay Action (e.g. when text is selected) -->
+<!-- Hidden by default, just showing layout possibility -->
+</section>
+</main>
+</body></html>

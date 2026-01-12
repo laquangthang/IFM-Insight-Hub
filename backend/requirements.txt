@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+sqlalchemy
+alembic
+celery[redis]
+python-multipart
+openai
+google-genai
+python-docx
+ffmpeg-python
+python-dotenv
+requests
+pyannote.audio
+torch
+torchaudio
